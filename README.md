@@ -3,9 +3,9 @@
 Aquí van los prompts y los archivos que uso en cada transmisión. Si llegaste
 desde un video y te prometí "esto te lo dejo en la descripción", esto es.
 
-Soy **Israel Castro**, contador público y desarrollador de software. Todos los
-jueves a las 11:00 am hablamos de inteligencia artificial aplicada a la
-contaduría en México, sin humo y con la pantalla compartida.
+Soy **Israel Castro**, contador público y desarrollador de software. Cada
+jueves hay live: hablamos de inteligencia artificial aplicada a la contaduría
+en México, sin humo y con la pantalla compartida.
 
 **El canal:** [youtube.com/@soycontadorAI](https://www.youtube.com/@soycontadorAI)
 
