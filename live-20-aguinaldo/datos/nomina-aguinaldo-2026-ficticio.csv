@@ -1,0 +1,14 @@
+empleado,puesto,sueldo_mensual,salario_diario,fecha_ingreso,dias_aguinaldo
+Empleado 01,Auxiliar de almacén,11801,393.37,2019-03-04,15
+Empleado 02,Auxiliar contable,12598.02,419.93,2021-08-16,15
+Empleado 03,Auxiliar contable,12598.03,419.93,2022-01-10,15
+Empleado 04,Recepción,13950,465.00,2020-05-04,15
+Empleado 05,Chofer,16200,540.00,2018-11-12,15
+Empleado 06,Vendedor,18900,630.00,2026-07-01,15
+Empleado 07,Vendedor,24350,811.67,2023-02-01,15
+Empleado 08,Contador general,38000,1266.67,2017-06-01,30
+Empleado 09,Gerente de ventas,52400,1746.67,2021-01-04,30
+Empleado 10,Gerente de operaciones,61750,2058.33,2016-09-01,30
+Empleado 11,Director general,85000,2833.33,2015-01-05,30
+Empleado 12,Auxiliar de almacén,12100,403.33,2026-03-16,15
+Empleado 13,Intendencia,9800,326.67,2024-04-01,15
