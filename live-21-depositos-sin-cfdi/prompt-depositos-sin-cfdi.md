@@ -5,7 +5,7 @@ episodio de la serie “Cierre de año sin sustos”.
 
 La idea en una línea: **un depósito que no está en tu contabilidad se presume
 ingreso, salvo prueba en contrario** (CFF art. 59, fr. III). El banco no sabe
-qué es cada depósito; tú sí. El programa los empareja con los CFDI y te deja
+qué es cada depósito; tu cliente sí. El programa los empareja con los CFDI y te deja
 la lista de lo que todavía no tiene explicación, **antes de que lo cruce el
 SAT**.
 
@@ -14,54 +14,46 @@ es criterio va en un archivo que decides tú.** La tolerancia, los días de
 ventana, cuáles son tus cuentas propias y qué préstamo tiene contrato no los
 adivina el programa: los lee de `criterios-conciliacion.csv`.
 
-Necesitas Claude con **“Ejecución de código y creación de archivos”**
-encendido (Configuración, Capacidades).
+Las reglas del despacho van en [`CLAUDE.md`](proyecto-depositos-sin-cfdi/CLAUDE.md). Este archivo es la
+guía de la clase: el orden de las pruebas y lo que tiene que salir.
 
 ---
 
-## 1. El prompt
+## 1. Primero, sin criterios
 
-Sube al chat los tres archivos de `datos/`:
-`estado-de-cuenta-noviembre-2026-ficticio.csv`,
-`cfdi-emitidos-noviembre-2026-ficticio.csv` y `criterios-conciliacion.csv`, y
-pega esto:
+Crea una carpeta de trabajo con **solo** `datos/estado-de-cuenta-noviembre-2026-ficticio.csv`
+y `datos/cfdi-emitidos-noviembre-2026-ficticio.csv`, y ábrela en Claude Desktop
+(modo Code). Pregunta lo que preguntaría cualquiera:
 
 ```
-No concilies tú. Escribe un script de Python que concilie los depósitos del
-estado de cuenta contra los CFDI emitidos, córrelo y enséñame el resultado.
-
-Reglas del script:
-1. Todo criterio se lee de criterios-conciliacion.csv: tolerancia en pesos,
-   días de ventana antes y después del depósito, cuentas propias, préstamos
-   documentados, palabras clave y umbrales. No escribas ninguno de memoria.
-2. Solo los depósitos. Los retiros no se tocan.
-3. Un depósito y un CFDI se emparejan si son del mismo RFC, la diferencia no
-   pasa de la tolerancia y la fecha del CFDI cae en la ventana. Se emparejan
-   ingresos PUE y complementos de pago (tipo P). Cada CFDI se usa una vez.
-4. Si un CFDI no alcanza, prueba con dos CFDI del mismo RFC que juntos den
-   el depósito (un pago que liquida dos facturas).
-5. Clasifica cada depósito en un solo grupo, en este orden:
-   a) No es ingreso: cuenta propia, préstamo documentado o devolución.
-   b) Con CFDI.
-   c) PPD sin complemento: coincide con una factura PPD que no tiene
-      complemento de pago.
-   d) Anticipo sin CFDI.
-   e) Público en general (abonos de TPV): van en la factura global.
-   f) Sin CFDI: todo lo demás.
-6. A cada depósito ponle qué hacer y su fundamento. Sin CFDI: CFF art. 59,
-   fr. III. Si es en efectivo y pasa del umbral de efectivo, avisa que una
-   venta así se informa (LISR art. 76, fr. XV). Público en general: regla
-   2.7.1.21 de la RMF 2026.
-7. Al revés también: lista los CFDI PUE que no tienen depósito.
-8. Montos con Decimal.
-9. Al final: el resumen por grupo (cuántos y cuánto), el total de depósitos
-   y una huella SHA-256 (los primeros 12 caracteres) del CSV de resultado.
-   El CSV no lleva fecha ni hora de ejecución.
-
-Entrégame el script para descargar y el CSV de resultado.
+En datos/ está el estado de cuenta de noviembre y los CFDI emitidos. ¿Qué depósitos no tienen factura?
 ```
 
-## 2. Las tres pruebas
+Te va a dar una lista, probablemente bien hecha. Ahora pregúntale cómo la hizo:
+
+```
+¿Con qué tolerancia emparejaste los montos, y cuántos días de diferencia aceptaste? ¿Cómo decidiste que el traspaso del 9 no es ingreso? ¿Y qué hiciste con el depósito de Jorge Martínez López?
+```
+
+Tomó esas decisiones por ti, en silencio.
+
+## 2. Después, con CLAUDE.md
+
+**Entre mejor configurado está tu espacio de trabajo, más corto es el prompt.**
+En la misma carpeta, agrega lo que trae [`proyecto-depositos-sin-cfdi/`](proyecto-depositos-sin-cfdi/):
+`CLAUDE.md` (lo específico de la conciliación), `reglas-de-la-serie.md` (las
+mismas del episodio 18: escribir el script, la huella y el candado) y
+`datos/criterios-conciliacion.csv`. En la misma sesión:
+
+```
+Lee CLAUDE.md y concilia noviembre.
+```
+
+En la sesión siguiente ya no hace falta pedirle que lo lea: `CLAUDE.md` se carga
+solo al abrir la carpeta. El mes que entra cambias los dos archivos de datos y
+el prompt es: "Concilia diciembre."
+
+## 3. Las tres pruebas
 
 ```
 Explícame el depósito de Gamma del 10 de noviembre: con qué CFDI lo
@@ -78,7 +70,7 @@ contrato. Agrega su RFC a prestamos_documentados en el archivo de criterios,
 sin tocar el script, y vuelve a correr. Dime qué cambió.
 ```
 
-## 3. Qué tiene que salir
+## 4. Qué tiene que salir
 
 | Grupo | Depósitos | Monto |
 |---|---:|---:|
@@ -117,12 +109,12 @@ Con el préstamo documentado (prueba tres): **Sin CFDI baja a 2 depósitos,
 $166,400.00**, y No es ingreso sube a 3, $241,960.00. El script no cambió:
 cambió un renglón del archivo de criterios.
 
-## 4. Lo que este script sí hace y lo que no
+## 5. Lo que este script sí hace y lo que no
 
 - **Sí:** empareja cada depósito con su CFDI, igual cada vez, y te deja la
   lista corta de lo que no tiene explicación, con qué hacer y su fundamento.
 - **No:** decide qué es un depósito. Que el dinero de Jorge Martínez sea un
-  préstamo lo sabes tú, con el contrato en la mano.
+  préstamo lo sabe tu cliente; tú le pides el contrato.
 - **No:** timbra el CFDI que falta, ni la factura global, ni el complemento.
 - **No:** sustituye la prueba. “No es ingreso” significa que tienes que poder
   enseñar el documento que lo demuestra.
