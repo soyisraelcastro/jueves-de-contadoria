@@ -1,0 +1,13 @@
+parametro,valor,quien_lo_decide
+contribuyente_rfc,CFI010101AA0,Dato: el RFC de la comercializadora (ficticio)
+tolerancia_pesos,1.00,Decide tú: diferencia máxima entre depósito y CFDI para darlos por iguales
+dias_cfdi_antes,10,Decide tú: cuántos días antes del depósito puede estar fechado el CFDI
+dias_cfdi_despues,5,Decide tú: cuántos días después del depósito puede estar fechado el CFDI
+cuentas_propias,****4521,Decide tú: cuentas del mismo contribuyente (separa varias con |)
+prestamos_documentados,,Decide tú: RFC de quien prestó con contrato firmado (separa varios con |)
+palabras_tpv,TPV,Decide tú: cómo aparece en el estado de cuenta la venta con tarjeta al público en general
+palabras_anticipo,ANTICIPO,Decide tú: cómo distingues un anticipo
+palabras_efectivo,EFECTIVO,Decide tú: cómo aparece un depósito en efectivo
+palabras_devolucion,DEVOLUCION,Decide tú: cómo distingues una devolución de un proveedor
+umbral_efectivo_aviso,100000.00,Ley: LISR art. 76 fr. XV (contraprestaciones en efectivo mayores a cien mil pesos)
+umbral_prestamo_efectivo,600000.00,Ley: LISR art. 76 fr. XVI y art. 18 fr. XI (préstamos y aportaciones en efectivo)
